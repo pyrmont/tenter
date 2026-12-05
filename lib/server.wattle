@@ -45,9 +45,9 @@
 ;;; Parsing
 
 (def- token-peg
-  (peg/compile `(* (some (+ :w (set "!#$%&'*+-.^_`|~"))) -1)))
+  (peg/compile `(seq (some (alt :w (set "!#$%&'*+-.^_`|~"))) -1)))
 
-(def- digits-peg (peg/compile `(* (some :d) -1)))
+(def- digits-peg (peg/compile `(seq (some :d) -1)))
 
 (defn parse-head
   """

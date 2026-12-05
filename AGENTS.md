@@ -133,7 +133,7 @@ fails to parse or means something else:
   the body of a short function is a collection literal, it needs `do`, as
   in `#(do {:path $})`.
 - **Quasiquote is a backtick and unquote is `~`**, as in a PEG grammar that
-  calls a function: `` `(/ (<- :d) ~f) ``. A backtick is not a string
+  calls a function: `` `(! ($ :d) ~f) ``. A backtick is not a string
   delimiter. Use `"..."` or a raw string, `"""..."""`, which drops the line
   break before its closing quotes. Docstrings use `"""`.
 - **Parameter lists are vectors**, `& rest` binds a vector, and named options

@@ -1,7 +1,7 @@
 ; Checks on the names in a request URL and on the paths built from them.
 
 (def- name-peg
-  (peg/compile `(* (+ :w "_") (any (+ :w (set "._-"))) -1)))
+  (peg/compile `(seq (alt :w "_") (any (alt :w (set "._-"))) -1)))
 
 (defn valid-name?
   """

@@ -85,7 +85,7 @@
                 (ev/read (proc :out) 256 buf 5)))
     (def line (string buf))
     (assertf (string/has-prefix? "Listening on http://" line) "unexpected output: %q" line)
-    [proc (scan-number (last (peg/match `(* (thru ":") (thru ":") (<- (some :d))) line)))]))
+    [proc (scan-number (last (peg/match `(seq (thru ":") (thru ":") ($ (some :d))) line)))]))
 
 ; Stops the executable and returns what it wrote to stderr.
 (defn- stop-server [proc]

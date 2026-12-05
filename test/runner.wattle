@@ -37,9 +37,9 @@
 
 (def- stamp-peg
   (peg/compile
-    `(* "[" (repeat 4 :d) "-" (repeat 2 :d) "-" (repeat 2 :d) " "
-        (repeat 2 :d) ":" (repeat 2 :d) ":" (repeat 2 :d) " "
-        (set "+-") (repeat 4 :d) "] ")))
+    `(seq "[" (rep 4 :d) "-" (rep 2 :d) "-" (rep 2 :d) " "
+          (rep 2 :d) ":" (rep 2 :d) ":" (rep 2 :d) " "
+          (set "+-") (rep 4 :d) "] ")))
 
 (defn- log-lines
   """
